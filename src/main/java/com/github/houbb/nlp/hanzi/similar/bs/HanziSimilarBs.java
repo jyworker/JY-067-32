@@ -8,6 +8,7 @@ import com.github.houbb.nlp.hanzi.similar.api.IHanziSimilar;
 import com.github.houbb.nlp.hanzi.similar.api.IHanziSimilarContext;
 import com.github.houbb.nlp.hanzi.similar.api.IHanziSimilarListData;
 import com.github.houbb.nlp.hanzi.similar.constant.HanziSimilarRateConst;
+import com.github.houbb.nlp.hanzi.similar.constant.NormalizeStrategy;
 import com.github.houbb.nlp.hanzi.similar.core.HanziSimilar;
 import com.github.houbb.nlp.hanzi.similar.core.HanziSimilarListDatas;
 import com.github.houbb.nlp.hanzi.similar.support.data.HanziSimilarDatas;
@@ -136,6 +137,12 @@ public final class HanziSimilarBs {
      */
     private IHanziSimilarContext context = null;
 
+    /**
+     * 归一化策略
+     * @since 1.4.0
+     */
+    private NormalizeStrategy normalizeStrategy = NormalizeStrategy.WEIGHTED_AVERAGE;
+
     public HanziSimilarBs hanziSimilarListData(IHanziSimilarListData hanziSimilarListData) {
         ArgUtil.notNull(hanziSimilarListData, "hanziSimilarListData");
 
@@ -241,6 +248,18 @@ public final class HanziSimilarBs {
         return this;
     }
 
+    /**
+     * 设置归一化策略
+     * @param normalizeStrategy 策略
+     * @return this
+     * @since 1.4.0
+     */
+    public HanziSimilarBs normalizeStrategy(NormalizeStrategy normalizeStrategy) {
+        ArgUtil.notNull(normalizeStrategy, "normalizeStrategy");
+        this.normalizeStrategy = normalizeStrategy;
+        return this;
+    }
+
     public HanziSimilarBs init() {
         this.context = buildContext();
         return this;
@@ -300,7 +319,8 @@ public final class HanziSimilarBs {
                 .pinyinRate(pinyinRate)
                 .pinyinSimilar(pinyinSimilar)
                 .chaiziRate(chaiziRate)
-                .chaiziSimiar(chaiziSimilar);
+                .chaiziSimiar(chaiziSimilar)
+                .normalizeStrategy(normalizeStrategy);
 
         return context;
     }

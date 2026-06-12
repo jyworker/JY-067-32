@@ -1,5 +1,7 @@
 package com.github.houbb.nlp.hanzi.similar.api;
 
+import com.github.houbb.nlp.hanzi.similar.constant.NormalizeStrategy;
+
 import java.util.Map;
 
 /**
@@ -128,5 +130,12 @@ public interface IHanziSimilarContext {
      * @since 1.3.0
      */
     IHanziSimilarListData hanziSimilarListData();
+
+    /**
+     * 归一化策略
+     * @return 策略
+     * @since 1.4.0
+     */
+    NormalizeStrategy normalizeStrategy();
 
 }

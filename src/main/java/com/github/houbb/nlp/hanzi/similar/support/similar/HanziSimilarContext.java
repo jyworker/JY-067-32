@@ -4,6 +4,7 @@ import com.github.houbb.nlp.hanzi.similar.api.IHanziData;
 import com.github.houbb.nlp.hanzi.similar.api.IHanziSimilar;
 import com.github.houbb.nlp.hanzi.similar.api.IHanziSimilarContext;
 import com.github.houbb.nlp.hanzi.similar.api.IHanziSimilarListData;
+import com.github.houbb.nlp.hanzi.similar.constant.NormalizeStrategy;
 
 /**
  * @author binbin.hou
@@ -114,6 +115,12 @@ public class HanziSimilarContext implements IHanziSimilarContext {
      */
     private IHanziSimilarListData hanziSimilarListData;
 
+    /**
+     * 归一化策略
+     * @since 1.4.0
+     */
+    private NormalizeStrategy normalizeStrategy = NormalizeStrategy.WEIGHTED_AVERAGE;
+
     @Override
     public IHanziSimilarListData hanziSimilarListData() {
         return hanziSimilarListData;
@@ -121,6 +128,16 @@ public class HanziSimilarContext implements IHanziSimilarContext {
 
     public HanziSimilarContext hanziSimilarListData(IHanziSimilarListData hanziSimilarListData) {
         this.hanziSimilarListData = hanziSimilarListData;
+        return this;
+    }
+
+    @Override
+    public NormalizeStrategy normalizeStrategy() {
+        return normalizeStrategy;
+    }
+
+    public HanziSimilarContext normalizeStrategy(NormalizeStrategy normalizeStrategy) {
+        this.normalizeStrategy = normalizeStrategy;
         return this;
     }
 
